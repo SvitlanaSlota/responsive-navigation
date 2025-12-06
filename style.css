@@ -1,0 +1,304 @@
+:root {
+  --text-purple-dark: #392c72;
+  --text-gray-dark: #4f4f4f;
+  --text-gray-middle: #828282;
+  --text-gray-light: #bdbdbd;
+  --colors-purple-light: #9e8cfc;
+  --colors-white: #fff;
+  --colors-blue-dark: #283046;
+  --colors-blue-darken: #161d31;
+  --colors-yellow: #f2c94c;
+  --colors-green-light: #6fcf97;
+  --colors-red: #ea5455;
+  --font-family: "Montserrat", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  font-family: var(--font-family);
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Ліве меню*/
+aside {
+  width: 220px;
+  height: 1033px;
+  background-color: #fff;
+  border-right: 1px solid #e0e0e0;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  /* Плавна анімація ширини */
+  transition: width 0.3s ease-in-out;
+  overflow: hidden;
+  /* Ховаємо написи, залишаємо тільки іконки */
+  white-space: nowrap;
+}
+
+.logo {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  /* У розгорнутому стані стрілка з правої сторони, лого зліва */
+  justify-content: space-between;
+  padding: 0 20px;
+  transition: padding 0.3s ease;
+}
+
+.logo-text {
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--text-purple-dark);
+  margin: 0;
+  margin-left: 10px;
+  transition: opacity 0.2s ease, width 0.2s ease;
+  opacity: 1;
+}
+
+/* Кнопка зі стрілкою */
+aside label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.arrow {
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  /* Ефефект повороту стрілки */
+}
+
+.menu-group {
+  margin-bottom: 20px;
+}
+
+aside h2 {
+  padding: 10px 25px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--text-gray-middle);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  /* Для позиціонування лінії */
+  overflow: hidden;
+  /* Щоб лінія не вилазила за межі під час анімації */
+}
+
+/* Лінія, що з'являється замість тексту h2 */
+aside h2::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 1px;
+  background-color: var(--text-gray-light);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+aside h2 text {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Налаштування для лінії (прихована за замовчуванням) */
+aside h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  /* Центруємо по середині */
+  border: 4px dashed #9e8cfc;
+  width: 40px;
+  height: 0;
+  background-image: url('images/line.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0;
+  /* Невидима, коли меню розгорнуте */
+  transition: opacity 0.3s ease 0.1s;
+  /* Затримка появи 0.1с, щоб текст встиг зникнути */
+  pointer-events: none;
+}
+
+aside li {
+  margin-bottom: 5px;
+}
+
+aside a {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding-left: 25px;
+  /* Відступ зліва у розгорнутому стані */
+  padding-right: 10px;
+  color: var(--text-gray-dark);
+  transition: padding 0.3s ease, justify-content 0.3s ease;
+  position: relative;
+}
+
+aside a:hover {
+  background-color: #f8f8f8;
+  color: var(--text-purple-dark);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  /* Щоб іконка не сплющилася */
+  position: relative;
+}
+
+/* Текст меню */
+aside span {
+  margin-left: 15px;
+  font-size: 16px;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.dashboard {
+  display: flex;
+  align-items: center;
+  padding-left: 25px;
+  height: 46px;
+  margin-bottom: 20px;
+  transition: padding 0.3s ease;
+}
+
+.dashboard img {
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.dashboard span {
+  font-weight: 500;
+  color: var(--text-purple-dark);
+}
+
+/* Лічильники повідомлень (жовті кружечки) */
+.icon[data-count]::after {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  content: attr(data-count);
+  display: block;
+  border-radius: 50%;
+  background-color: var(--colors-yellow);
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+/* СТАН ЗГОРНУТОГО МЕНЮ  */
+aside:has(:checked) {
+  width: 90px;
+}
+
+/* Логотип: ховаємо текст, центруємо стрілку */
+aside:has(:checked) .logo {
+  justify-content: center;
+  padding: 0;
+}
+
+aside:has(:checked) .logo-text {
+  display: none;
+  /* Ховаємо текст логотипу */
+}
+
+aside:has(:checked) .logo>img:first-child {
+  display: none;
+  /* Ховаємо картинку логотипу  */
+}
+
+/* Поворот стрілки */
+aside:has(:checked) .arrow {
+  transform: rotate(180deg);
+}
+
+aside:has(:checked) a,
+aside:has(:checked) .dashboard {
+  padding: 0;
+  justify-content: center;
+}
+
+/* Ховаємо текстові підписи */
+aside:has(:checked) span,
+aside:has(:checked) h2 text {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+}
+
+/* Ховаємо текст */
+aside:has(:checked) h2 text {
+  opacity: 0;
+}
+
+/* Показуємо лінію */
+aside:has(:checked) h2::after {
+  opacity: 1;
+}
+
+/* Права частина*/
+main {
+  flex-grow: 1;
+  /* Займає всю доступну ширину */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+main header {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+main>img {
+  max-width: 100%;
+  padding: 20px;
+}
